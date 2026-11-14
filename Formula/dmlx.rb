@@ -19,8 +19,9 @@ class Dmlx < Formula
   depends_on :macos
 
   def install
-    libexec.install "bin/dmlx"
-    libexec.install "lib"
+    # Tarball root is dmlx/{bin,lib}; install both trees verbatim so
+    # @executable_path/../lib keeps resolving inside libexec.
+    libexec.install Dir["dmlx/*"]
     # Wrapper keeps the real binary path stable so @executable_path/../lib
     # resolves to the bundled dylibs inside libexec.
     (bin/"dmlx").write <<~EOS
